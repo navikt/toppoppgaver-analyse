@@ -29,8 +29,6 @@ df = pd.read_csv("../../data/2026Q4_total.csv")
 """
 TODO 
 
-* KPI_Fremdrift_bin
-* KPI_Handlingsklarhet_bin
 * app_ingress
 * app_navn
 * app_eier
@@ -59,6 +57,16 @@ df["KPI_Fremdrift"] = df["Hjalp dette besøket deg videre?"].str.startswith("Ja"
 df["KPI_Handlingsklarhet"] = df["Vet du hva du skal gjøre videre?"].str.startswith("Ja", na=False).astype("Int64")
 df["KPI_fremdrift_ikke_relevant"] = df["Hjalp dette besøket deg videre?"].str.startswith("Ikke", na=False).astype("Int64")
 df["KPI_handlingsklarhet_ikke_relevant"] = df["Vet du hva du skal gjøre videre?"].str.startswith("Ikke", na=False).astype("Int64")
+df["KPI_Fremdrift_bin"] = df["Hjalp dette besøket deg videre?"].map({
+    "Ja, i stor grad": 1,
+    "Ja, noe": 1,
+    "Nei": 0
+})
+df["KPI_Handlingsklarhet_bin"] = df["Vet du hva du skal gjøre videre?"].map({
+    "Ja, helt klart": 1,
+    "Ja, delvis": 1,
+    "Nei": 0
+})
 # %%
 
 # %%
