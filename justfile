@@ -7,8 +7,8 @@
     mkdir -p requirements
     mkdir -p data
     uv sync --frozen
-    uv export --frozen --no-dev --format requirements-txt -o requirements/main.txt
-    uv export --frozen --only-group dev --format requirements-txt -o requirements/dev.txt
+    uv export --frozen --no-dev --no-hashes --format requirements-txt -o requirements/main.txt
+    uv export --frozen --only-group dev --no-hashes --format requirements-txt -o requirements/dev.txt
 
 # install editable version for local development
 @edit-install:
@@ -17,8 +17,8 @@
 # update dependencies in lockfile
 @update:
     uv sync --upgrade
-    uv export --frozen --no-dev --format requirements-txt -o requirements/main.txt
-    uv export --frozen --only-group dev --format requirements-txt -o requirements/dev.txt
+    uv export --frozen --no-dev --no-hashes --format requirements-txt -o requirements/main.txt
+    uv export --frozen --only-group dev --no-hashes --format requirements-txt -o requirements/dev.txt
 
 # check for type errors
 @check:
