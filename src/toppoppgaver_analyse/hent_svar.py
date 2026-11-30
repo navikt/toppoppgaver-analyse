@@ -29,14 +29,6 @@ df = pd.read_csv("../../data/2026Q4_total.csv")
 """
 TODO 
 Egne kolonner for
-* År
-* Måned
-* Dag
-* Klokkeslett
-* Dato
-* Ukenr
-* Ukedag
-* FikkDuFilter 
 
 * KPI_Gjennomføring	
 * KPI_Fremdrift
@@ -69,6 +61,7 @@ df["Sekund"] = df["Created at"].dt.second
 
 # %%
 df["FikkDuFilter"] = df["Fikk du gjort det du kom for?"]
+
 # %%
 
 # %%
