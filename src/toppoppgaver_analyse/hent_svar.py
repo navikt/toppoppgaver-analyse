@@ -30,8 +30,6 @@ df = pd.read_csv("../../data/2026Q4_total.csv")
 TODO 
 Egne kolonner for
 
-* KPI_Gjennomføring	
-* KPI_Fremdrift
 * KPI_Handlingsklarhet	
 * KPI_fremdrift_for_tidlig
 * KPI_fremdrift_ikke_relevant
@@ -61,8 +59,9 @@ df["Sekund"] = df["Created at"].dt.second
 
 # %%
 df["FikkDuFilter"] = df["Fikk du gjort det du kom for?"]
-
 # %%
+df["KPI_Gjennomføring"] = df["FikkDuFilter"].astype("Int64")
+df["KPI_Fremdrift"] = df["Hjalp dette besøket deg videre?"].str.startswith("Ja", na=False).astype("Int64")
 
 # %%
 df.to_excel("../../data/2026Q4_total.xlsx", index=False)
