@@ -1,0 +1,31 @@
+[project]
+name = "toppoppgaver-analyse"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+authors = [
+    { name = "Tobias McVey", email = "tobias.mcvey@nav.no" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "openpyxl>=3.1.5",
+    "pandas>=3.0.5",
+    "python-pptx>=1.0.2",
+    "skyra-data-wrapper>=0.1.2",
+    "urllib3>=2.7.0",
+    "xlsxwriter>=3.2.9",
+    "xlwings>=0.37.12",
+]
+
+[project.scripts]
+toppoppgaver-analyse = "toppoppgaver_analyse:main"
+
+[build-system]
+requires = ["uv_build>=0.12.6,<0.13.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "ipykernel>=7.3.0",
+    "ruff>=0.16.4",
+]
