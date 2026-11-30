@@ -33,7 +33,6 @@ TODO
 * app_navn
 * app_eier
 * app_seksjon
-* Kontaktsenter_åpent
 """
 # %%
 df["Created at"] = pd.to_datetime(df["Created at"], format="ISO8601") # Transform dates
@@ -67,6 +66,7 @@ df["KPI_Handlingsklarhet_bin"] = df["Vet du hva du skal gjøre videre?"].map({
     "Ja, delvis": 1,
     "Nei": 0
 })
+df["Kontaktsenter_åpent"] = df["Time"].between(9,15).astype(int)
 # %%
 
 # %%
