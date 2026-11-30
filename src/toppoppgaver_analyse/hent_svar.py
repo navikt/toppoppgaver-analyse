@@ -26,5 +26,50 @@ Prep regneark
 """
 df = pd.read_csv("../../data/2026Q4_total.csv")
 # %%
+"""
+TODO 
+Egne kolonner for
+* År
+* Måned
+* Dag
+* Klokkeslett
+* Dato
+* Ukenr
+* Ukedag
+* FikkDuFilter 
+
+* KPI_Gjennomføring	
+* KPI_Fremdrift
+* KPI_Handlingsklarhet	
+* KPI_fremdrift_for_tidlig
+* KPI_fremdrift_ikke_relevant
+* KPI_handlingsklarhet_ikke_relevant
+* Time
+* KPI_Fremdrift_bin
+* KPI_Handlingsklarhet_bin
+* app_ingress
+* app_navn
+* app_eier
+* app_seksjon
+* Kontaktsenter_åpent
+"""
+# %%
+df["Created at"] = pd.to_datetime(df["Created at"], format="ISO8601") # Transform dates
+# %%
+df["År"] = df["Created at"].dt.year
+df["Måned"] = df["Created at"].dt.month
+df["Dag"] = df["Created at"].dt.day
+df["Dato"] = df["Created at"].dt.date
+# df["Klokkeslett"] = 
+df["Ukedag"] = df["Created at"].dt.day_name()
+df["Ukenummer"] = df["Created at"].dt.isocalendar().week
+df["Time"] = df["Created at"].dt.hour
+df["Minutt"] = df["Created at"].dt.minute
+df["Sekund"] = df["Created at"].dt.second
+
+# %%
+df["FikkDuFilter"] = df["Fikk du gjort det du kom for?"]
+# %%
+
 # %%
 df.to_excel("../../data/2026Q4_total.xlsx", index=False)
