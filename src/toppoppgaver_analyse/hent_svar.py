@@ -32,7 +32,6 @@ TODO
 * KPI_fremdrift_for_tidlig
 * KPI_fremdrift_ikke_relevant
 * KPI_handlingsklarhet_ikke_relevant
-* Time
 * KPI_Fremdrift_bin
 * KPI_Handlingsklarhet_bin
 * app_ingress
