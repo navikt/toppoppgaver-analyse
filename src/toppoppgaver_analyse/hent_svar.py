@@ -79,4 +79,5 @@ df["Kontaktsenter_åpent"] = df["Time"].between(9, 15).astype(int)
 # %%
 
 # %%
+df["Created at"] = df["Created at"].dt.tz_localize(None)
 df.to_excel("../../data/2026Q4_total.xlsx", index=False)
